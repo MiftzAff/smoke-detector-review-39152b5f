@@ -1,24 +1,31 @@
-"""Soup. Boiled. Dry.
+"""Smoke detector restaurant review — one-line entry for make.fun.
 
-Entry for the make.fun bounty: a smoke detector leaves a one-star
-restaurant review of the kitchen it watches over.
+Writes a single line (<=180 chars, UTF-8) to /output/entry.txt: a
+scathing one-star restaurant review of dinner, written by the kitchen
+smoke detector that watched it happen from the ceiling.
 """
 
 import os
 
-LINE = "★☆☆☆☆ The soup boiled dry. Soup. Boiled. Dry. I rest my case."
 MAX_CHARS = 180
 OUTPUT_DIR = "/output"
 OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
+LINE = (
+    "One star: I screamed at the cremated garlic bread, the salmon sent "
+    "up smoke signals, and the chef fanned me with a tea towel like I "
+    "was the problem."
+)
+
 
 def main() -> None:
     """Write the single-line review to /output/entry.txt as UTF-8."""
-    assert LINE.strip(), "entry line must not be empty"
-    assert len(LINE) <= MAX_CHARS, "entry line exceeds the character limit"
+    assert len(LINE) <= MAX_CHARS, "line exceeds 180 characters"
+    assert LINE.strip(), "line must not be only whitespace"
+    assert "\n" not in LINE and "\r" not in LINE, "line must be one line"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
+    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(LINE + "\n")
 
 
 if __name__ == "__main__":
