@@ -1,32 +1,22 @@
-"""Smoke detector restaurant review — one-line entry for make.fun.
+"""Smoke Detector Restaurant Review — make.fun entry.
 
-Writes a single line (<=180 chars, UTF-8) to /output/entry.txt: a
-scathing one-star restaurant review of dinner, written by the kitchen
-smoke detector that watched it happen from the ceiling.
+Writes the one-star review line to entry.txt in the output directory
+(/output by default, or $MAKEFUN_OUTPUT_DIR when set).
 """
 
 import os
+import sys
 
-MAX_CHARS = 180
-OUTPUT_DIR = "/output"
-OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
-
-LINE = (
-    "One star: I screamed at the cremated garlic bread, the salmon sent "
-    "up smoke signals, and the chef fanned me with a tea towel like I "
-    "was the problem."
-)
+LINE = "One star: I screamed at the cremated garlic bread, the salmon sent up smoke signals, and the chef fanned me with a tea towel like I was the problem."
 
 
-def main() -> None:
-    """Write the single-line review to /output/entry.txt as UTF-8."""
-    assert len(LINE) <= MAX_CHARS, "line exceeds 180 characters"
-    assert LINE.strip(), "line must not be only whitespace"
-    assert "\n" not in LINE and "\r" not in LINE, "line must be one line"
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(LINE + "\n")
+def main():
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(LINE + "\n")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

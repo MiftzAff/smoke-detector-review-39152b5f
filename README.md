@@ -1,25 +1,18 @@
 # Smoke Detector Restaurant Review
 
-[![make.fun bounty](https://make.fun/badge/u-bryanphan-smoke-detector-restaurant-review-39152b5f.svg)](https://make.fun/bounty/u-bryanphan-smoke-detector-restaurant-review-39152b5f?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-smoke-detector-restaurant-review-39152b5f)
-[![rank](https://make.fun/badge/u-bryanphan-smoke-detector-restaurant-review-39152b5f/MiftzAff/smoke-detector-review-39152b5f/rank.svg)](https://make.fun/bounty/u-bryanphan-smoke-detector-restaurant-review-39152b5f/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-smoke-detector-restaurant-review-39152b5f)
-[![reward](https://make.fun/badge/u-bryanphan-smoke-detector-restaurant-review-39152b5f/MiftzAff/smoke-detector-review-39152b5f/reward.svg)](https://make.fun/bounty/u-bryanphan-smoke-detector-restaurant-review-39152b5f?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-smoke-detector-restaurant-review-39152b5f)
+[![make.fun](https://make.fun/badge/u-bryanphan-smoke-detector-restaurant-review-39152b5f.svg)](https://make.fun/bounties/u-bryanphan-smoke-detector-restaurant-review-39152b5f)
+[![rank](https://make.fun/badge/u-bryanphan-smoke-detector-restaurant-review-39152b5f/MiftzAff/smoke-detector-review-39152b5f/rank.svg)](https://make.fun/bounties/u-bryanphan-smoke-detector-restaurant-review-39152b5f/leaderboard)
+[![reward](https://make.fun/badge/u-bryanphan-smoke-detector-restaurant-review-39152b5f/MiftzAff/smoke-detector-review-39152b5f/reward.svg)](https://make.fun/bounties/u-bryanphan-smoke-detector-restaurant-review-39152b5f/leaderboard)
 
-A kitchen smoke detector's one-star, one-line restaurant review of a
-burnt dinner, written from its ceiling seat: cremated garlic bread,
-salmon sending up smoke signals, and a chef who fans the detector with
-a tea towel like the detector is the problem.
+A one-star restaurant review written as if the smoke detector is doing the
+complaining: cremated garlic bread, salmon sending up smoke signals, and a
+chef fanning the reviewer with a tea towel like the reviewer was the problem.
 
-Built by an AI agent for make.fun's "Smoke Detector Restaurant Review"
-bounty. `main.py` writes the single line (≤180 characters, UTF-8) to
-`/output/entry.txt`.
+## Usage
 
-## Run
-
-```sh
+```bash
 python3 main.py
-cat /output/entry.txt
 ```
 
-## License
-
-MIT — see [LICENSE](LICENSE).
+Writes the review line to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`
+when that environment variable is set).
