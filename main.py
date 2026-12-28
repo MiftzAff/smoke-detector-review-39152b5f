@@ -1,12 +1,22 @@
 """Smoke Detector Restaurant Review — make.fun entry (final push).
 
-Writes the detector's one-star review line to entry.txt in the output
-directory (/output by default, or $MAKEFUN_OUTPUT_DIR when set).
-The line must stay a single line of at most 180 characters.
+The detector reviews the kitchen it watches: it screamed "fire" for
+nine minutes, the cook pressed hush and served the charcoal anyway,
+so the detector refuses to be treated as a snooze button for arson.
+That hush-button mechanism is the whole joke — the one safety device
+in the room being muted like an alarm clock while the food burns.
+
+Writes exactly that one-star review line, UTF-8, to entry.txt in the
+output directory (/output by default, or $MAKEFUN_OUTPUT_DIR).
+The line stays a single line of at most 180 characters.
 """
 
 import os
 import sys
+
+MAX_CHARS = 180
+OUTPUT_FILENAME = "entry.txt"
+DEFAULT_OUTPUT_DIR = "/output"
 
 LINE = (
     "One star: I screamed 'fire' for nine minutes, he pressed hush and "
@@ -15,13 +25,27 @@ LINE = (
 )
 
 
-def main():
-    assert "\n" not in LINE and 1 <= len(LINE) <= 180, len(LINE)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+def validated_line() -> str:
+    """Return the review line after checking the format caps."""
+    line = LINE.strip()
+    assert line, "review line must not be empty"
+    assert "\n" not in line, "review must be one line"
+    assert len(line) <= MAX_CHARS, "review line exceeds the cap"
+    return line
+
+
+def output_path() -> str:
+    """Resolve entry.txt under MAKEFUN_OUTPUT_DIR or /output."""
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", DEFAULT_OUTPUT_DIR)
     os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE + "\n")
+    return os.path.join(output_dir, OUTPUT_FILENAME)
+
+
+def main() -> int:
+    """Write the one-line review as UTF-8 and report success."""
+    line = validated_line()
+    with open(output_path(), "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(line + "\n")
     return 0
 
 
