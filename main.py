@@ -26,11 +26,18 @@ LINE = (
 
 
 def validated_line() -> str:
-    """Return the review line after checking the format caps."""
+    """Return the review line after checking the format caps.
+
+    The detector's verdict is one star, stated up front, and the
+    hush-button punchline closes the line, so both ends are checked
+    as well as the single-line and length caps.
+    """
     line = LINE.strip()
     assert line, "review line must not be empty"
     assert "\n" not in line, "review must be one line"
     assert len(line) <= MAX_CHARS, "review line exceeds the cap"
+    assert line.startswith("One star:"), "review must open with the rating"
+    assert line.endswith("arson."), "review must end on the punchline"
     return line
 
 
